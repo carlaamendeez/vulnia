@@ -87,3 +87,37 @@ def resumen_por_tipo():
     filas = cur.fetchall()
     con.close()
     return filas
+
+
+# --- Funciones usadas por el modulo de IA (ai_analysis) --------------------
+
+def hallazgos_sin_revisar():
+    """Devuelve los hallazgos que la IA todavia no ha analizado (reviewed=0)."""
+    con = conectar()
+    con.row_factory = sqlite3.Row
+    cur = con.cursor()
+    cur.execute("SELECT * FROM findings WHERE reviewed=0 ORDER BY id")
+    filas = [dict(f) for f in cur.fetchall()]
+    con.close()
+    return filas
+
+
+def marcar_todos_sin_revisar():
+    """Pone reviewed=0 en todos los hallazgos (para re-analizar con --force)."""
+    con = conectar()
+    cur = con.cursor()
+    cur.execute("UPDATE findings SET reviewed=0")
+    con.commit()
+    con.close()
+
+
+def guardar_analisis_ia(id_hallazgo, explicacion, severidad_ia):
+    """Escribe la explicacion y la severidad de la IA y marca el hallazgo como revisado."""
+    con = conectar()
+    cur = con.cursor()
+    cur.execute(
+        "UPDATE findings SET ai_explanation=?, ai_severity=?, reviewed=1 WHERE id=?",
+        (explicacion, severidad_ia, id_hallazgo),
+    )
+    con.commit()
+    con.close()
