@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VulnIA - Panel</title>
+  <link rel="stylesheet" href="/static/panel.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>VulnIA</h1>
+      <p>Escaner de vulnerabilidades web con IA - Panel de control</p>
+    </div>
+    <div class="panel">
+      <p class="intro">Introduce la direccion de la web a escanear y pulsa Escanear.
+         La web objetivo de pruebas suele estar en http://127.0.0.1:5000</p>
+      <form class="scan" action="/" method="post">
+        <input type="text" name="url" value="{{ url }}" placeholder="http://127.0.0.1:5000">
+        <button type="submit">Escanear</button>
+      </form>
+
+      {% if error %}
+        <p class="aviso">{{ error }}</p>
+      {% endif %}
+
+      {% if hallazgos %}
+        <div class="resumen">
+          {% for sev in ["Critica", "Alta", "Media", "Baja"] %}
+            {% if resumen[sev] %}
+              <span class="chip {{ sev }}">{{ sev }}: {{ resumen[sev] }}</span>
+            {% endif %}
+          {% endfor %}
+          <span class="chip Baja" style="background:#4b4b55">Total: {{ hallazgos|length }}</span>
+        </div>
+
+        <div class="lista">
+          {% for h in hallazgos %}
+          {% set sev = h.ai_severity or h.severidad or "Baja" %}
+          <div class="hallazgo {{ sev }}">
+            <div class="top">
+              <span class="tipo">{{ h.tipo }}</span>
+              <span class="badge {{ sev }}">{{ sev }}</span>
+            </div>
+            <div class="url">{{ h.url }}</div>
+            <div class="exp">{{ h.ai_explanation or "Sin explicacion de la IA todavia." }}</div>
+            {% if h.detalle %}<div class="det">Detalle: {{ h.detalle }}</div>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
