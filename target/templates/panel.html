@@ -2,12 +2,19 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MiniBanco - Panel</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Panel privado</h1>
-  <p>Sesion activa: {{ usuario }}</p>
-  <p>Has accedido al area restringida.</p>
-  <a href="/login">Cerrar sesion</a>
+  <div class="topbar">MiniBanco
+    <small>Panel privado</small>
+  </div>
+  <div class="card">
+    <h1>Panel privado</h1>
+    <p>Has accedido al area restringida.</p>
+    <div class="resultado">Sesion activa: {{ usuario }}</div>
+    <a class="volver" href="/login">Cerrar sesion</a>
+  </div>
 </body>
 </html>

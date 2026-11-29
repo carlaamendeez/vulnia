@@ -2,15 +2,25 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>MiniBanco - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniBanco - Iniciar sesion</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Iniciar sesion</h1>
-  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
-  <form action="/login" method="post">
-    <label>Usuario: <input type="text" name="username"></label><br>
-    <label>Contrasena: <input type="password" name="password"></label><br>
-    <button type="submit">Entrar</button>
-  </form>
+  <div class="topbar">MiniBanco
+    <small>Area de clientes</small>
+  </div>
+  <div class="card">
+    <h1>Iniciar sesion</h1>
+    {% if error %}<p class="aviso">{{ error }}</p>{% endif %}
+    <form action="/login" method="post">
+      <label for="username">Usuario</label>
+      <input type="text" id="username" name="username" placeholder="Tu usuario">
+      <label for="password">Contrasena</label>
+      <input type="password" id="password" name="password" placeholder="Tu contrasena">
+      <button type="submit">Entrar</button>
+    </form>
+    <a class="volver" href="/">&larr; Volver al inicio</a>
+  </div>
 </body>
 </html>

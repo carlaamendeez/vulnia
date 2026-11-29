@@ -2,20 +2,34 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MiniBanco - Comentarios</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Comentarios</h1>
-  <form action="/comentarios" method="post">
-    <input type="text" name="comentario" value="">
-    <button type="submit">Publicar</button>
-  </form>
-  <h2>Publicados</h2>
-  <ul>
-  <!-- VULNERABILIDAD: XSS almacenado. Cada comentario se muestra sin escapar. -->
-  {% for c in comentarios %}
-    <li>{{ c|safe }}</li>
-  {% endfor %}
-  </ul>
+  <div class="topbar">MiniBanco
+    <small>Comentarios de clientes</small>
+  </div>
+  <div class="card">
+    <h1>Comentarios</h1>
+    <form action="/comentarios" method="post">
+      <div class="fila">
+        <input type="text" name="comentario" placeholder="Escribe un comentario">
+        <button type="submit">Publicar</button>
+      </div>
+    </form>
+    <h2>Publicados</h2>
+    <!-- VULNERABILIDAD: XSS almacenado. Cada comentario se muestra sin escapar. -->
+    {% if comentarios %}
+    <ul class="comentarios">
+      {% for c in comentarios %}
+      <li>{{ c|safe }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Todavia no hay comentarios.</p>
+    {% endif %}
+    <a class="volver" href="/">&larr; Volver al inicio</a>
+  </div>
 </body>
 </html>

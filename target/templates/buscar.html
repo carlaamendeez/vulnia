@@ -2,15 +2,25 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MiniBanco - Buscador</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Buscador</h1>
-  <form action="/buscar" method="get">
-    <input type="text" name="q" value="">
-    <button type="submit">Buscar</button>
-  </form>
-  <!-- VULNERABILIDAD: XSS reflejado. {{ q|safe }} incrusta la entrada sin escapar. -->
-  <p>Resultados para: {{ q|safe }}</p>
+  <div class="topbar">MiniBanco
+    <small>Buscador</small>
+  </div>
+  <div class="card">
+    <h1>Buscador</h1>
+    <form action="/buscar" method="get">
+      <div class="fila">
+        <input type="text" name="q" placeholder="Escribe tu busqueda">
+        <button type="submit">Buscar</button>
+      </div>
+    </form>
+    <!-- VULNERABILIDAD: XSS reflejado. {{ q|safe }} incrusta la entrada sin escapar. -->
+    <div class="resultado">Resultados para: {{ q|safe }}</div>
+    <a class="volver" href="/">&larr; Volver al inicio</a>
+  </div>
 </body>
 </html>

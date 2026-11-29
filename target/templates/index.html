@@ -2,15 +2,23 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MiniBanco - Inicio</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>MiniBanco (web de pruebas vulnerable)</h1>
-  <p>Aplicacion de pruebas para el escaner de vulnerabilidades. No usar en real.</p>
-  <ul>
-    <li><a href="/login">Iniciar sesion</a></li>
-    <li><a href="/buscar?q=hola">Buscador</a></li>
-    <li><a href="/comentarios">Comentarios</a></li>
-  </ul>
+  <div class="topbar">MiniBanco
+    <small>Aplicacion de pruebas · banco de pruebas del escaner VulnIA</small>
+  </div>
+  <div class="card">
+    <h1>Bienvenida a MiniBanco</h1>
+    <p>Esta es una aplicacion <strong>deliberadamente vulnerable</strong> usada como
+       objetivo de pruebas del escaner. No debe usarse en un entorno real.</p>
+    <ul class="menu">
+      <li><a href="/login">Iniciar sesion</a></li>
+      <li><a href="/buscar?q=hola">Buscador</a></li>
+      <li><a href="/comentarios">Comentarios</a></li>
+    </ul>
+  </div>
 </body>
 </html>
