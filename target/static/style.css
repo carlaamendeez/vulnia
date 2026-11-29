@@ -1,0 +1,130 @@
+/* Estilos de la web objetivo (fondo negro + rosa pastel).
+   Solo afectan al aspecto; la logica vulnerable no cambia. */
+
+:root {
+  --rosa: #e9a6c6;        /* rosa pastel (barra, botones) */
+  --rosa-fuerte: #cf7aa6; /* rosa un poco mas oscuro para texto sobre blanco */
+  --rosa-claro: #f1bcd6;  /* hover */
+  --fondo: #0c0c0f;       /* negro */
+  --texto: #3a2630;       /* texto oscuro sobre la tarjeta blanca */
+  --borde: #f0d3e0;
+  --suave: #fbe7f0;       /* fondo de botones de menu / cajas */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;   /* la caja queda centrada en vertical */
+  padding: 40px 16px;
+}
+
+/* Barra superior con la marca */
+.topbar {
+  width: 100%;
+  max-width: 640px;
+  background: var(--rosa);
+  color: var(--texto);
+  border-radius: 14px 14px 0 0;
+  padding: 18px 28px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .45);
+}
+.topbar small {
+  display: block;
+  font-size: .8rem;
+  font-weight: 400;
+  opacity: .8;
+  margin-top: 2px;
+}
+
+/* Tarjeta central */
+.card {
+  width: 100%;
+  max-width: 640px;
+  background: #fff;
+  border-radius: 0 0 14px 14px;
+  padding: 32px 28px 36px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .45);
+}
+
+h1, h2 { color: var(--rosa-fuerte); margin-top: 0; }
+h1 { font-size: 1.7rem; }
+p { font-size: 1.05rem; line-height: 1.55; }
+
+/* Menu de la pagina de inicio */
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.menu a {
+  display: block;
+  text-decoration: none;
+  background: var(--suave);
+  color: var(--rosa-fuerte);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  transition: background .15s, transform .05s;
+}
+.menu a:hover { background: #f8d6e6; }
+.menu a:active { transform: translateY(1px); }
+
+/* Formularios */
+form { margin-top: 20px; }
+label { display: block; font-weight: 600; margin: 14px 0 6px; }
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fffafc;
+}
+input:focus { outline: 2px solid var(--rosa-fuerte); border-color: var(--rosa-fuerte); }
+
+button {
+  margin-top: 20px;
+  background: var(--rosa);
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 26px;
+  cursor: pointer;
+  transition: background .15s;
+}
+button:hover { background: var(--rosa-claro); }
+
+/* Buscador en linea */
+.fila { display: flex; gap: 10px; align-items: stretch; }
+.fila input { flex: 1; }
+.fila button { margin-top: 0; }
+
+/* Lista de comentarios */
+.comentarios { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.comentarios li {
+  background: #fdf4f8;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.aviso { color: #b00020; font-weight: 600; }
+.volver { display: inline-block; margin-top: 22px; color: var(--rosa-fuerte); }
+.resultado { margin-top: 18px; padding: 14px 16px; background: #fdf4f8; border: 1px solid var(--borde); border-radius: 10px; }
